@@ -1,0 +1,95 @@
+<html>
+  <head>
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="" />
+    <link
+      rel="stylesheet"
+      as="style"
+      onload="this.rel='stylesheet'"
+      href="https://fonts.googleapis.com/css2?display=swap&amp;family=Inter%3Awght%40400%3B500%3B700%3B900&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900"
+    />
+
+    <title> {% block title%} Tarefas {%endblock%} </title>
+    <link rel="icon" type="image/x-icon" href="data:image/x-icon;base64," />
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  </head>
+  <body>
+    <div class="relative flex size-full min-h-screen flex-col bg-white group/design-root overflow-x-hidden" style='font-family: Inter, "Noto Sans", sans-serif;'>
+      <div class="layout-container flex h-full grow flex-col">
+        <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#f0f2f5] px-10 py-3">
+          <div class="flex items-center gap-4 text-[#111518]">
+            <div class="size-4">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 6H42L36 24L42 42H6L12 24L6 6Z" fill="currentColor"></path></svg>
+            </div>
+            <h2 class="text-[#111518] text-lg font-bold leading-tight tracking-[-0.015em]">TaskMaster</h2>
+          </div>
+          <div class="flex flex-1 justify-end gap-8">
+            <div class="flex items-center gap-9">
+              <a class="text-[#111518] text-sm font-medium leading-normal" href="{% url 'task-list' %}">Tarefas</a>
+              <a class="text-[#111518] text-sm font-medium leading-normal" href="#">Lista de compras</a>
+              <a class="text-[#111518] text-sm font-medium leading-normal" href="#">Calendário</a>
+              <a class="text-[#111518] text-sm font-medium leading-normal" href="{% url 'user-list' %}">Usuários</a>
+            </div>
+            <button
+              class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 bg-[#f0f2f5] text-[#111518] gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-2.5"
+            >
+              <div class="text-[#111518]" data-icon="Bell" data-size="20px" data-weight="regular">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" fill="currentColor" viewBox="0 0 256 256">
+                  <path
+                    d="M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z"
+                  ></path>
+                </svg>
+              </div>
+            </button>
+            <div class="relative inline-block text-left">
+              <!-- Avatar (botão que abre o menu) -->
+              <button
+                id="avatarBtn"
+                type="button"
+                class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 focus:outline-none"
+                {% comment %} style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB9TiUV7kNH1PFK5rFMZaFusuwuLE3MWDr82hdngpbfQ4-ukJGaoClqOnxyKlqAn9t2lQvn6-EPW9AtHXAgtwToZh6lMlGmygVcCaRBJOJvsMHpXyWJV4a3iGp1YOEb8JJbnLuGOzHOAP3kAD3sBDfseo1Ior2YrVLFbvqmchyH3kFenO7kS2MPH-PsU7I3KVMXgS0XTQ5ZovsbMHQgCDpnFNxTWJypPk4QmI3UJcDPcX1Vr-74NopbPheOImYIiS9TY3bvbeABZ3I");' {% endcomment %}
+                style='background-image: url("https://ui-avatars.com/api/?name={{user.username|urlencode}}&background=random");'
+                onclick="toggleMenu()"
+              ></button>
+            
+              <!-- Dropdown -->
+              <div
+                id="userMenu"
+                class="hidden absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-md shadow-lg z-50"
+              >
+                <a href="/profile/" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Perfil</a>
+                <a href="/settings/" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Configurações</a>
+                <form action="{% url 'logout' %}" method="post">
+                  {% csrf_token %}
+                  <button type="submit" class="w-full text-left block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Sair</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        {% block content %}
+
+        {% endblock %}
+      </div>
+    </div>
+  </body>
+
+  <!-- Script para mostrar/ocultar o menu -->
+<script>
+  function toggleMenu() {
+    const menu = document.getElementById('userMenu');
+    menu.classList.toggle('hidden');
+  }
+
+  // Fecha ao clicar fora
+  document.addEventListener('click', function (e) {
+    const button = document.getElementById('avatarBtn');
+    const menu = document.getElementById('userMenu');
+    if (!button.contains(e.target) && !menu.contains(e.target)) {
+      menu.classList.add('hidden');
+    }
+  });
+</script>
+</html>
+

@@ -1,0 +1,10 @@
+services:
+  web:
+    build: .
+    container_name: task_manager
+    env_file: .env
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    command: /app/entrypoint.sh

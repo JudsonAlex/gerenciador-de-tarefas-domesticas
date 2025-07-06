@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block title %} Usuários {% endblock %}
+
+{% block content %}
+<div class="px-40 flex flex-1 justify-center py-5">
+  <div class="layout-content-container flex flex-col max-w-[960px] flex-1">
+    <div class="flex flex-wrap justify-between gap-3 p-4">
+      <p class="text-[#111518] tracking-light text-[32px] font-bold leading-tight min-w-72">Responsáveis</p>
+      <button
+        class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-8 px-4 bg-[#f0f2f5] text-[#111518] text-sm font-medium leading-normal"
+      >
+        <a href="{% url 'user-create' %}">Criar</a>
+      </button>
+    </div>
+    <div class="flex items-center gap-4 bg-white px-4 min-h-[72px] py-2 justify-between">
+      <div class="flex items-center gap-4">
+        <div
+          class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-14 w-fit"
+          style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAAOIvm1OlKPOEmDGG6KbVbSloQqxmhE3uxUctGebkgzAF5yxz2Vj13pCF7a2QgOoB1qqV_dSvSQEWGXhjAfwhaGbPeAdF5X_RExA9WmEUJ35U9cKxB5CaeRgLk4sYiGIH07_AqI9mJJ0LHA-2N3FIEntXNDkfJ0NawSYj7sKRgFtLoCghpEwxOJKwTrgDDbZC_InS--LEGP-Xv_A4ZwJbZlnb9Gx-JCyYeiXQsiXOMFgY2hzuFr0F0rK9VZ2fjX9rCTt5NgSF09H4");'
+        ></div>
+        <div class="flex flex-col justify-center">
+          <p class="text-[#111518] text-base font-medium leading-normal line-clamp-1">Sofia Oliveira</p>
+          <p class="text-[#60768a] text-sm font-normal leading-normal line-clamp-2">415-234-5678</p>
+        </div>
+      </div>
+      <div class="shrink-0">
+        <div class="text-[#111518] flex size-7 items-center justify-center" data-icon="PencilSimple" data-size="24px" data-weight="regular">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+            <path
+              d="M227.31,73.37,182.63,28.68a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H92.69A15.86,15.86,0,0,0,104,219.31L227.31,96a16,16,0,0,0,0-22.63ZM92.69,208H48V163.31l88-88L180.69,120ZM192,108.68,147.31,64l24-24L216,84.68Z"
+            ></path>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="flex items-center gap-4 bg-white px-4 min-h-[72px] py-2 justify-between">
+      <div class="flex items-center gap-4">
+        <div
+          class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-14 w-fit"
+          style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB0F36Fi2_r2zGCX_H6U2dH3W4rI58nIFg5DN0cAQL03c1_0xcUuWRxniExTd3bDGYQjAmS3JGAJxzV4lYGMJim-luf1-hkUBYYHzmuQ446SeUNomRcq2pfsUbACJVwMdUJLtIa9SswbCgV_86jlNGC_zNQA6rI3irGiSjoIoRhMJTOIJIc9vT9d3ya3gxGaPYrxyacW65i2uNq6s2p4l770ymCbuayQUlGYkoVlXj4o_Zj1nNEIJ3lWktEMwUpOXDtgg7CNIttp_o");'
+        ></div>
+        <div class="flex flex-col justify-center">
+          <p class="text-[#111518] text-base font-medium leading-normal line-clamp-1">Carlos Mendes</p>
+          <p class="text-[#60768a] text-sm font-normal leading-normal line-clamp-2">415-987-6543</p>
+        </div>
+      </div>
+      <div class="shrink-0">
+        <div class="text-[#111518] flex size-7 items-center justify-center" data-icon="PencilSimple" data-size="24px" data-weight="regular">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+            <path
+              d="M227.31,73.37,182.63,28.68a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H92.69A15.86,15.86,0,0,0,104,219.31L227.31,96a16,16,0,0,0,0-22.63ZM92.69,208H48V163.31l88-88L180.69,120ZM192,108.68,147.31,64l24-24L216,84.68Z"
+            ></path>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="flex items-center gap-4 bg-white px-4 min-h-[72px] py-2 justify-between">
+      <div class="flex items-center gap-4">
+        <div
+          class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-14 w-fit"
+          style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBuGrGmS0In71sXiaUwQi0zpevvVYT6Hmo1UmHBRes1oruCICI9uIPiktl0d81rlrftETCFavfzO1vgUDsoWv6pOhURea2jWKxmPRRwHA-pQTq5F4qsH9L5jMIyWef75I13iZ61Dlc4ZtIWurEnCZejLVhfOG47DmVlBTp1qEWtW6ym-bkSpRnFdz3Bfq5ZQeb6hUTaXyjwheIfITFDGDleMAFYjCLwixVfIKFrxe-IVeG-GZ4L8oQnd-KrtOAKxrczJO1YEEl3egs");'
+        ></div>
+        <div class="flex flex-col justify-center">
+          <p class="text-[#111518] text-base font-medium leading-normal line-clamp-1">Isabela Santos</p>
+          <p class="text-[#60768a] text-sm font-normal leading-normal line-clamp-2">415-321-4321</p>
+        </div>
+      </div>
+      <div class="shrink-0">
+        <div class="text-[#111518] flex size-7 items-center justify-center" data-icon="PencilSimple" data-size="24px" data-weight="regular">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+            <path
+              d="M227.31,73.37,182.63,28.68a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H92.69A15.86,15.86,0,0,0,104,219.31L227.31,96a16,16,0,0,0,0-22.63ZM92.69,208H48V163.31l88-88L180.69,120ZM192,108.68,147.31,64l24-24L216,84.68Z"
+            ></path>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="flex items-center gap-4 bg-white px-4 min-h-[72px] py-2 justify-between">
+      <div class="flex items-center gap-4">
+        <div
+          class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-14 w-fit"
+          style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBNR7RfsINi3cX2-TLaQl9vxU4DND2hEfexXYyjOK3o2MJ-d3CDybIVxYgFIr4rO3AaGKYr0Guc8n8V7NsOIRh9UySDSsNqAGMCI9K105kJ0h8lZZ-ufgQQ8oARqzjwYW9jhKNAZi6hFmauE_wOd2Eb4i2225HBsIajAOp1hbpOfmDQQ7gylEsGjmMNpsTaBa-VpJI44Ic2MdXGakXHKxLAiCxI58CBJXkKhJmX78doMtJuETks7o4c_TNHzFB5JOUqg_xUHYCGjkY");'
+        ></div>
+        <div class="flex flex-col justify-center">
+          <p class="text-[#111518] text-base font-medium leading-normal line-clamp-1">Ricardo Almeida</p>
+          <p class="text-[#60768a] text-sm font-normal leading-normal line-clamp-2">415-876-5432</p>
+        </div>
+      </div>
+      <div class="shrink-0">
+        <div class="text-[#111518] flex size-7 items-center justify-center" data-icon="PencilSimple" data-size="24px" data-weight="regular">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+            <path
+              d="M227.31,73.37,182.63,28.68a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H92.69A15.86,15.86,0,0,0,104,219.31L227.31,96a16,16,0,0,0,0-22.63ZM92.69,208H48V163.31l88-88L180.69,120ZM192,108.68,147.31,64l24-24L216,84.68Z"
+            ></path>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="flex items-center gap-4 bg-white px-4 min-h-[72px] py-2 justify-between">
+      <div class="flex items-center gap-4">
+        <div
+          class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-14 w-fit"
+          style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAr6Tz0VqIurOKnd7IgQo6k4v9JuWtVTATFg3X18flB3VPBG4MBXWMu4rhXybpX8pl7-GO_peLpSeP8equUHa5WUxzJepu-Na9JvHHfmdBcFaK72HCMzt-Xr8N277GokIwgC18optKrQsV4HhChrtkeetWt3iigKs3FjuTpssaKPyjdmrbawt9q-y7vpdFbjDCtHoC0mgL3dhdYsJIj_YoNHg2q2MZhKTL7feM-z7lvGo9q-6nd9i2NeyXN5Bh4pVaLGbNUvr5HWI0");'
+        ></div>
+        <div class="flex flex-col justify-center">
+          <p class="text-[#111518] text-base font-medium leading-normal line-clamp-1">Mariana Costa</p>
+          <p class="text-[#60768a] text-sm font-normal leading-normal line-clamp-2">415-765-4321</p>
+        </div>
+      </div>
+      <div class="shrink-0">
+        <div class="text-[#111518] flex size-7 items-center justify-center" data-icon="PencilSimple" data-size="24px" data-weight="regular">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+            <path
+              d="M227.31,73.37,182.63,28.68a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H92.69A15.86,15.86,0,0,0,104,219.31L227.31,96a16,16,0,0,0,0-22.63ZM92.69,208H48V163.31l88-88L180.69,120ZM192,108.68,147.31,64l24-24L216,84.68Z"
+            ></path>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock%}

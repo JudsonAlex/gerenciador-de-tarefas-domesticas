@@ -1,0 +1,186 @@
+{% extends 'base.html'%}
+
+{% block title %}Tarefas{% endblock %}
+
+
+{% block content %}
+
+<div class="px-40 flex flex-1 justify-center py-5">
+    <div class="layout-content-container flex flex-col max-w-[960px] flex-1">
+        <div class="flex flex-wrap justify-between gap-3 p-4">
+            <p class="text-[#111418] tracking-light text-[32px] font-bold leading-tight min-w-72">Tarefas</p>
+            <button
+                class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-8 px-4 bg-[#f0f2f5] text-[#111418] text-sm font-medium leading-normal">
+                <span class="truncate">Nova Tarefa</span>
+            </button>
+        </div>
+        <div class="pb-3">
+            <div class="flex border-b border-[#dbe0e6] px-4 gap-8">
+                <a class="flex flex-col items-center justify-center border-b-[3px] border-b-[#111418] text-[#111418] pb-[13px] pt-4"
+                    href="#">
+                    <p class="text-[#111418] text-sm font-bold leading-normal tracking-[0.015em]">Todas</p>
+                </a>
+                <a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-[#60758a] pb-[13px] pt-4"
+                    href="#">
+                    <p class="text-[#60758a] text-sm font-bold leading-normal tracking-[0.015em]">Em Andamento</p>
+                </a>
+                <a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-[#60758a] pb-[13px] pt-4"
+                    href="#">
+                    <p class="text-[#60758a] text-sm font-bold leading-normal tracking-[0.015em]">Concluídas</p>
+                </a>
+            </div>
+        </div>
+        <div class="px-4 py-3 @container">
+            <div class="flex overflow-hidden rounded-lg border border-[#dbe0e6] bg-white">
+                <table class="flex-1">
+                    <thead>
+                        <tr class="bg-white">
+                            <th
+                                class="table-a43a154c-21d9-4113-8bf1-f47f1ae29dd9-column-120 px-4 py-3 text-left text-[#111418] w-[400px] text-sm font-medium leading-normal">
+                                Tarefa</th>
+                            <th
+                                class="table-a43a154c-21d9-4113-8bf1-f47f1ae29dd9-column-240 px-4 py-3 text-left text-[#111418] w-60 text-sm font-medium leading-normal">
+                                Status</th>
+                            <th
+                                class="table-a43a154c-21d9-4113-8bf1-f47f1ae29dd9-column-360 px-4 py-3 text-left text-[#111418] w-[400px] text-sm font-medium leading-normal">
+                                Responsável
+                            </th>
+                            <th
+                                class="table-a43a154c-21d9-4113-8bf1-f47f1ae29dd9-column-480 px-4 py-3 text-left text-[#111418] w-[400px] text-sm font-medium leading-normal">
+                                Data de Conclusão
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-t border-t-[#dbe0e6]">
+                            <td
+                                class="table-a43a154c-21d9-4113-8bf1-f47f1ae29dd9-column-120 h-[72px] px-4 py-2 w-[400px] text-[#111418] text-sm font-normal leading-normal">
+                                Limpar a cozinha
+                            </td>
+                            <td
+                                class="table-a43a154c-21d9-4113-8bf1-f47f1ae29dd9-column-240 h-[72px] px-4 py-2 w-60 text-sm font-normal leading-normal">
+                                <button
+                                    class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-8 px-4 bg-[#f0f2f5] text-[#111418] text-sm font-medium leading-normal w-full">
+                                    <span class="truncate">Em Andamento</span>
+                                </button>
+                            </td>
+                            <td
+                                class="table-a43a154c-21d9-4113-8bf1-f47f1ae29dd9-column-360 h-[72px] px-4 py-2 w-[400px] text-[#60758a] text-sm font-normal leading-normal">
+                                Ana</td>
+                            <td
+                                class="table-a43a154c-21d9-4113-8bf1-f47f1ae29dd9-column-480 h-[72px] px-4 py-2 w-[400px] text-[#60758a] text-sm font-normal leading-normal">
+                                2024-07-15
+                            </td>
+                        </tr>
+                        <tr class="border-t border-t-[#dbe0e6]">
+                            <td
+                                class="table-a43a154c-21d9-4113-8bf1-f47f1ae29dd9-column-120 h-[72px] px-4 py-2 w-[400px] text-[#111418] text-sm font-normal leading-normal">
+                                Lavar a roupa
+                            </td>
+                            <td
+                                class="table-a43a154c-21d9-4113-8bf1-f47f1ae29dd9-column-240 h-[72px] px-4 py-2 w-60 text-sm font-normal leading-normal">
+                                <button
+                                    class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-8 px-4 bg-[#f0f2f5] text-[#111418] text-sm font-medium leading-normal w-full">
+                                    <span class="truncate">Concluída</span>
+                                </button>
+                            </td>
+                            <td
+                                class="table-a43a154c-21d9-4113-8bf1-f47f1ae29dd9-column-360 h-[72px] px-4 py-2 w-[400px] text-[#60758a] text-sm font-normal leading-normal">
+                                Carlos</td>
+                            <td
+                                class="table-a43a154c-21d9-4113-8bf1-f47f1ae29dd9-column-480 h-[72px] px-4 py-2 w-[400px] text-[#60758a] text-sm font-normal leading-normal">
+                                2024-07-10
+                            </td>
+                        </tr>
+                        <tr class="border-t border-t-[#dbe0e6]">
+                            <td
+                                class="table-a43a154c-21d9-4113-8bf1-f47f1ae29dd9-column-120 h-[72px] px-4 py-2 w-[400px] text-[#111418] text-sm font-normal leading-normal">
+                                Fazer compras
+                            </td>
+                            <td
+                                class="table-a43a154c-21d9-4113-8bf1-f47f1ae29dd9-column-240 h-[72px] px-4 py-2 w-60 text-sm font-normal leading-normal">
+                                <button
+                                    class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-8 px-4 bg-[#f0f2f5] text-[#111418] text-sm font-medium leading-normal w-full">
+                                    <span class="truncate">Em Andamento</span>
+                                </button>
+                            </td>
+                            <td
+                                class="table-a43a154c-21d9-4113-8bf1-f47f1ae29dd9-column-360 h-[72px] px-4 py-2 w-[400px] text-[#60758a] text-sm font-normal leading-normal">
+                                Ana</td>
+                            <td
+                                class="table-a43a154c-21d9-4113-8bf1-f47f1ae29dd9-column-480 h-[72px] px-4 py-2 w-[400px] text-[#60758a] text-sm font-normal leading-normal">
+                                2024-07-12
+                            </td>
+                        </tr>
+                        <tr class="border-t border-t-[#dbe0e6]">
+                            <td
+                                class="table-a43a154c-21d9-4113-8bf1-f47f1ae29dd9-column-120 h-[72px] px-4 py-2 w-[400px] text-[#111418] text-sm font-normal leading-normal">
+                                Organizar a sala
+                            </td>
+                            <td
+                                class="table-a43a154c-21d9-4113-8bf1-f47f1ae29dd9-column-240 h-[72px] px-4 py-2 w-60 text-sm font-normal leading-normal">
+                                <button
+                                    class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-8 px-4 bg-[#f0f2f5] text-[#111418] text-sm font-medium leading-normal w-full">
+                                    <span class="truncate">Concluída</span>
+                                </button>
+                            </td>
+                            <td
+                                class="table-a43a154c-21d9-4113-8bf1-f47f1ae29dd9-column-360 h-[72px] px-4 py-2 w-[400px] text-[#60758a] text-sm font-normal leading-normal">
+                                Carlos</td>
+                            <td
+                                class="table-a43a154c-21d9-4113-8bf1-f47f1ae29dd9-column-480 h-[72px] px-4 py-2 w-[400px] text-[#60758a] text-sm font-normal leading-normal">
+                                2024-07-08
+                            </td>
+                        </tr>
+                        <tr class="border-t border-t-[#dbe0e6]">
+                            <td
+                                class="table-a43a154c-21d9-4113-8bf1-f47f1ae29dd9-column-120 h-[72px] px-4 py-2 w-[400px] text-[#111418] text-sm font-normal leading-normal">
+                                Pagar contas
+                            </td>
+                            <td
+                                class="table-a43a154c-21d9-4113-8bf1-f47f1ae29dd9-column-240 h-[72px] px-4 py-2 w-60 text-sm font-normal leading-normal">
+                                <button
+                                    class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-8 px-4 bg-[#f0f2f5] text-[#111418] text-sm font-medium leading-normal w-full">
+                                    <span class="truncate">Em Andamento</span>
+                                </button>
+                            </td>
+                            <td
+                                class="table-a43a154c-21d9-4113-8bf1-f47f1ae29dd9-column-360 h-[72px] px-4 py-2 w-[400px] text-[#60758a] text-sm font-normal leading-normal">
+                                Ana</td>
+                            <td
+                                class="table-a43a154c-21d9-4113-8bf1-f47f1ae29dd9-column-480 h-[72px] px-4 py-2 w-[400px] text-[#60758a] text-sm font-normal leading-normal">
+                                2024-07-18
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <style>
+                @container(max-width:120px) {
+                    .table-a43a154c-21d9-4113-8bf1-f47f1ae29dd9-column-120 {
+                        display: none;
+                    }
+                }
+
+                @container(max-width:240px) {
+                    .table-a43a154c-21d9-4113-8bf1-f47f1ae29dd9-column-240 {
+                        display: none;
+                    }
+                }
+
+                @container(max-width:360px) {
+                    .table-a43a154c-21d9-4113-8bf1-f47f1ae29dd9-column-360 {
+                        display: none;
+                    }
+                }
+
+                @container(max-width:480px) {
+                    .table-a43a154c-21d9-4113-8bf1-f47f1ae29dd9-column-480 {
+                        display: none;
+                    }
+                }
+            </style>
+        </div>
+    </div>
+</div>
+{% endblock %}
