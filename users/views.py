@@ -43,6 +43,6 @@ class UserCreateView(LoginRequiredMixin, CreateView ):
 
 class UserUpdateView(UpdateView):
     model = CustomUser
-    template_name ='users/users_update.html'
+    template_name ='users/users_create.html'
     form_class = UserForm
 
