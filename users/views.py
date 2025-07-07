@@ -4,7 +4,7 @@ from django.contrib.auth.views import LoginView, LogoutView
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse_lazy
 from .models import CustomUser
-from .forms import UserForm, CustomLoginForm
+from .forms import UserForm, CustomLoginForm, UserEditForm
 
 
 #Login e Logout
@@ -26,7 +26,7 @@ class UserListView(LoginRequiredMixin, ListView):
 
 class UserCreateView(LoginRequiredMixin, CreateView ):
     model = CustomUser
-    template_name = 'users/users_create.html'
+    template_name = 'users/users_create_and_update.html'
     form_class = UserForm
     success_url = reverse_lazy('user-list')
 
@@ -43,6 +43,7 @@ class UserCreateView(LoginRequiredMixin, CreateView ):
 
 class UserUpdateView(UpdateView):
     model = CustomUser
-    template_name ='users/users_create.html'
-    form_class = UserForm
+    template_name ='users/users_create_and_update.html'
+    form_class = UserEditForm
+    success_url = reverse_lazy('user-list')
 

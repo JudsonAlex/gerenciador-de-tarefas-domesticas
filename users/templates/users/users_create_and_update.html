@@ -1,12 +1,18 @@
 {% extends 'base.html'%}
 
-{% block title %} Criar usuario {% endblock%}
+{% block title %}
+{% if form.instance.pk %}
+  Editar usuário
+{% else %}
+  Criar usuario 
+{% endif %}
+{% endblock%}
 
 {% block content %}
 <form  method="POST" class="px-40 flex flex-1 justify-center py-5">
   {% csrf_token %}
   <div class="layout-content-container flex flex-col w-[512px] max-w-[512px] py-5 max-w-[960px] flex-1">
-    <div class="flex flex-wrap justify-between gap-3 p-4"><p class="text-[#121416] tracking-light text-[32px] font-bold leading-tight min-w-72">Criar Usuário</p></div>
+    <div class="flex flex-wrap justify-between gap-3 p-4"><p class="text-[#121416] tracking-light text-[32px] font-bold leading-tight min-w-72">{%if form.instance.pk%} Editar Usuário {% else %} Criar Usuário {% endif %} </p></div>
     <div class="flex max-w-[480px] flex-wrap items-end gap-4 px-4 py-3">
         <label class="flex flex-col min-w-40 flex-1">
           
@@ -21,13 +27,17 @@
     <div class="flex max-w-[480px] flex-wrap items-end gap-4 px-4 py-3">
       <label class="flex flex-col min-w-40 flex-1">
         <p class="text-[#121416] text-base font-medium leading-normal pb-2">{{form.password1.label}}</p>
-        <input
-        type="password"
-          placeholder="Senha"
-          class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-[#121416] focus:outline-0 focus:ring-0 border-none bg-[#f1f2f4] focus:border-none h-14 placeholder:text-[#6a7681] p-4 text-base font-normal leading-normal"
-          value=""
-          name="{{form.password1.name}}"
-        />
+        <div class="relative">
+          <input
+          type="password"
+            placeholder="Senha"
+            class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-[#121416] focus:outline-0 focus:ring-0 border-none bg-[#f1f2f4] focus:border-none h-14 placeholder:text-[#6a7681] p-4 text-base font-normal leading-normal"
+            value="{{form.password1.value|default_if_none:""}}"
+            name="{{form.password1.name}}"
+          />
+          <button  type="button" class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700" onclick="togglePassword(this)" >👁️</button>
+
+        </div>
         {% if form.password1.errors %}
         <span class="text-red-500 text-sm">{{ form.password1.errors }}</span>
         {% endif %}
@@ -37,13 +47,17 @@
     <div class="flex max-w-[480px] flex-wrap items-end gap-4 px-4 py-3">
       <label class="flex flex-col min-w-40 flex-1">
         <p class="text-[#121416] text-base font-medium leading-normal pb-2">{{form.password2.label}}</p>
-        <input
-        type="password"
-          placeholder="Confirmar senha"
-          class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-[#121416] focus:outline-0 focus:ring-0 border-none bg-[#f1f2f4] focus:border-none h-14 placeholder:text-[#6a7681] p-4 text-base font-normal leading-normal"
-          value=""
-          name="{{form.password2.name}}"
-        />
+        <div class="relative">
+          <input
+          type="password"
+            placeholder="Confirmar senha"
+            class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-[#121416] focus:outline-0 focus:ring-0 border-none bg-[#f1f2f4] focus:border-none h-14 placeholder:text-[#6a7681] p-4 text-base font-normal leading-normal"
+            value="{{form.password2.value|default_if_none:""}}"
+            name="{{form.password2.name}}"
+          />
+          <button  type="button" class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700" onclick="togglePassword(this)" >👁️</button>
+
+        </div>
         {% if form.password2.errors %}
         <span class="text-red-500 text-sm">{{ form.password2.errors }}</span>
         {% endif %}
@@ -92,4 +106,14 @@
     </div>
   </div>
 </form>
+
+<script>
+  function togglePassword(button) {
+    const input = button.previousElementSibling;
+    const isHidden = input.type === "password";
+
+    input.type = isHidden ? "text" : "password";
+    button.textContent = isHidden ? "🙈" : "👁️";
+  }
+</script>
 {% endblock %}
