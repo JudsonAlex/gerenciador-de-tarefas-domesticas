@@ -2,7 +2,18 @@
 
 {% block title %} Usuários {% endblock %}
 
+{% load toast_tags %}
 {% block content %}
+<div id="toast-container" class="fixed top-5 left-1/2 transform -translate-x-1/2 z-50 space-y-4">
+{%for message in messages%}
+  <div class="{{message.tags|toast_classes}}" data-autoclose="true" >
+    {{message}}
+    <button onclick="this.parentElement.remove()" class="ml-4 text-lg font-bold leading-none">&times;</button>
+    <div class="progress-bar absolute bottom-0 left-0 h-1 bg-current" style="width: 100%;"></div>
+  </div>
+{% endfor %}
+
+</div>
 <div class="px-40 flex flex-1 justify-center py-5">
   <div class="layout-content-container flex flex-col max-w-[960px] flex-1">
     <div class="flex flex-wrap justify-between gap-3 p-4">
