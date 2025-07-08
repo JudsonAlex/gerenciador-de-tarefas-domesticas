@@ -42,9 +42,10 @@
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   </head>
   <body>
-    <div class="relative flex size-full min-h-screen flex-col bg-white group/design-root overflow-x-hidden" style='font-family: Inter, "Noto Sans", sans-serif;'>
-      <div class="layout-container flex h-full grow flex-col">
-        <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#f0f2f5] px-10 py-3">
+    <div class="relative flex flex-col h-screen overflow-hidden bg-white group/design-root" style='font-family: Inter, "Noto Sans", sans-serif;'>
+
+      <div class="layout-container flex flex-col h-full grow">
+        <header class="fixed top-0 left-0 w-full z-50 flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#f0f2f5] px-10 py-3 bg-white shadow-sm">
           <div class="flex items-center gap-4 text-[#111518]">
             <div class="size-4">
               <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 6H42L36 24L42 42H6L12 24L6 6Z" fill="currentColor"></path></svg>
@@ -96,9 +97,13 @@
           </div>
         </header>
 
-        {% block content %}
+        {% comment %} <main class="layout-container flex h-full grow flex-col pt-16"> {% endcomment %}
+        <main class="layout-container flex-1 overflow-y-auto pt-16 px-4 bg-gray-100">
+          {% block content %}
+  
+          {% endblock %}
 
-        {% endblock %}
+        </main>
       </div>
     </div>
   </body>
