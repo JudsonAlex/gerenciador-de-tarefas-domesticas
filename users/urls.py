@@ -6,6 +6,7 @@ urlpatterns = [
     path('create/', views.UserCreateView.as_view(), name='user-create'),
     path('login/', views.CustomLoginView.as_view(), name='login'),
     path('logout/', views.CustomLogoutView.as_view(), name='logout'),
-    path('edit/<int:pk>', views.UserUpdateView.as_view(), name='user-edit'),
+    path('<int:pk>/edit/', views.UserUpdateView.as_view(), name='user-edit'),
+    path('<int:pk>/delete/', views.UserDeleteView.as_view(), name='user-delete'),
     
 ]

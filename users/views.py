@@ -40,8 +40,6 @@ class UserCreateView(LoginRequiredMixin, CreateView ):
         return super().form_invalid(form)
 
     
-    
-
 class UserUpdateView(UpdateView):
     model = CustomUser
     template_name ='users/users_create_and_update.html'
@@ -50,6 +48,15 @@ class UserUpdateView(UpdateView):
 
     def form_valid(self, form):
         messages.success(self.request, "Usuário atualizado com sucesso!")
+        return super().form_valid(form)
+    
+class UserDeleteView(DeleteView):
+    model = CustomUser
+    success_url = reverse_lazy('user-list')
+    template_name = 'users/users_delete.html'
+
+    def form_valid(self, form):
+        messages.success(self.request, "Usuário excluído com sucesso!")
         return super().form_valid(form)
     
 
