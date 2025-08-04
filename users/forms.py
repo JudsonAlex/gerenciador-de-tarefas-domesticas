@@ -18,20 +18,20 @@ class UserForm(UserCreationForm):
 
         widgets = {
             'username': forms.TextInput(attrs={
-                'class': "form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-[#121416] focus:outline-0 focus:ring-0 border-none bg-[#f1f2f4] focus:border-none h-14 placeholder:text-[#6a7681] p-4 text-base font-normal leading-normal",
+                'class': "form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-[#121416] focus:outline-0 focus:ring-0 border-none focus:border-none h-14 placeholder:text-[#6a7681] p-4 text-base font-normal leading-normal",
                 'placeholder': "Ex:. jonatas.silva",
             }),
             'email': forms.EmailInput(attrs={
                 'placeholder':"Digite seu E-mail",
-                'class': "form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-[#121416] focus:outline-0 focus:ring-0 border-none bg-[#f1f2f4] focus:border-none h-14 placeholder:text-[#6a7681] p-4 text-base font-normal leading-normal",
+                'class': "form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-[#121416] focus:outline-0 focus:ring-0 border-none focus:border-none h-14 placeholder:text-[#6a7681] p-4 text-base font-normal leading-normal",
             }),
             'first_name': forms.TextInput(attrs={
                 'placeholder': "Primeiro Nome",
-                'class': "form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-[#121416] focus:outline-0 focus:ring-0 border-none bg-[#f1f2f4] focus:border-none h-14 placeholder:text-[#6a7681] p-4 text-base font-normal leading-normal",
+                'class': "form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-[#121416] focus:outline-0 focus:ring-0 border-none focus:border-none h-14 placeholder:text-[#6a7681] p-4 text-base font-normal leading-normal",
             }),
             'last_name': forms.TextInput(attrs={
                 'placeholder': "Sobrenome",
-                'class': "form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-[#121416] focus:outline-0 focus:ring-0 border-none bg-[#f1f2f4] focus:border-none h-14 placeholder:text-[#6a7681] p-4 text-base font-normal leading-normal",
+                'class': "form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-[#121416] focus:outline-0 focus:ring-0 border-none focus:border-none h-14 placeholder:text-[#6a7681] p-4 text-base font-normal leading-normal",
             })
         }
 
@@ -77,20 +77,20 @@ class UserEditForm(UserChangeForm):
 
         widgets = {
             'username': forms.TextInput(attrs={
-                'class': "form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-[#121416] focus:outline-0 focus:ring-0 border-none bg-[#f1f2f4] focus:border-none h-14 placeholder:text-[#6a7681] p-4 text-base font-normal leading-normal",
+                'class': "form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-[#121416] focus:outline-0 focus:ring-0 border-none focus:border-none h-14 placeholder:text-[#6a7681] p-4 text-base font-normal leading-normal",
                 'placeholder': "Ex:. jonatas.silva",
             }),
             'email': forms.EmailInput(attrs={
                 'placeholder':"Digite seu E-mail",
-                'class': "form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-[#121416] focus:outline-0 focus:ring-0 border-none bg-[#f1f2f4] focus:border-none h-14 placeholder:text-[#6a7681] p-4 text-base font-normal leading-normal",
+                'class': "form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-[#121416] focus:outline-0 focus:ring-0 border-none focus:border-none h-14 placeholder:text-[#6a7681] p-4 text-base font-normal leading-normal",
             }),
             'first_name': forms.TextInput(attrs={
                 'placeholder': "Primeiro Nome",
-                'class': "form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-[#121416] focus:outline-0 focus:ring-0 border-none bg-[#f1f2f4] focus:border-none h-14 placeholder:text-[#6a7681] p-4 text-base font-normal leading-normal",
+                'class': "form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-[#121416] focus:outline-0 focus:ring-0 border-none focus:border-none h-14 placeholder:text-[#6a7681] p-4 text-base font-normal leading-normal",
             }),
             'last_name': forms.TextInput(attrs={
                 'placeholder': "Sobrenome",
-                'class': "form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-[#121416] focus:outline-0 focus:ring-0 border-none bg-[#f1f2f4] focus:border-none h-14 placeholder:text-[#6a7681] p-4 text-base font-normal leading-normal",
+                'class': "form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-[#121416] focus:outline-0 focus:ring-0 border-none focus:border-none h-14 placeholder:text-[#6a7681] p-4 text-base font-normal leading-normal",
             })
         }
 
