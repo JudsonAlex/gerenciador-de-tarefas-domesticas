@@ -40,6 +40,7 @@
     <link rel="icon" type="image/x-icon" href="data:image/x-icon;base64," />
 
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    {% block head %}{% endblock %}
   </head>
   <body>
     <div class="relative flex flex-col h-screen overflow-hidden bg-white group/design-root" style='font-family: Inter, "Noto Sans", sans-serif;'>
@@ -55,8 +56,8 @@
           <div class="flex flex-1 justify-end gap-8">
             <div class="flex items-center gap-9">
               <a class="text-[#111518] text-sm font-medium leading-normal" href="{% url 'task-list' %}">Tarefas</a>
-              <a class="text-[#111518] text-sm font-medium leading-normal" href="#">Lista de compras</a>
-              <a class="text-[#111518] text-sm font-medium leading-normal" href="#">Calendário</a>
+              <a class="text-[#111518] text-sm font-medium leading-normal pointer-events-none text-gray-400 cursor-not-allowed" href="#" disable >Lista de compras</a>
+              <a class="text-[#111518] text-sm font-medium leading-normal pointer-events-none text-gray-400 cursor-not-allowed" href="#">Calendário</a>
               <a class="text-[#111518] text-sm font-medium leading-normal" href="{% url 'user-list' %}">Usuários</a>
             </div>
             <button

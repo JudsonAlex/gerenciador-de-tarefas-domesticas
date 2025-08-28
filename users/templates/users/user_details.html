@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% load toast_tags %}
+
+
+{% block content%}
+<div class="px-40 flex flex-1 justify-center py-5">
+    <div class="layout-content-container flex flex-col max-w-[960px] flex-1">
+        <h2 class="text-[#111518] text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-5">Estatísticas de tarefas</h2>
+      <div class="flex flex-wrap gap-4 p-4">
+        <div class="flex min-w-[158px] flex-1 flex-col gap-2 rounded-xl p-6 border border-[#dbe1e6]">
+          <p class="text-[#111518] text-base font-medium leading-normal">Atribuídas</p>
+          <p class="text-[#111518] tracking-light text-2xl font-bold leading-tight">25</p>
+        </div>
+        <div class="flex min-w-[158px] flex-1 flex-col gap-2 rounded-xl p-6 border border-[#dbe1e6]">
+          <p class="text-[#111518] text-base font-medium leading-normal">Completas</p>
+          <p class="text-[#111518] tracking-light text-2xl font-bold leading-tight">18</p>
+        </div>
+        <div class="flex min-w-[158px] flex-1 flex-col gap-2 rounded-xl p-6 border border-[#dbe1e6]">
+          <p class="text-[#111518] text-base font-medium leading-normal">Pendentes</p>
+          <p class="text-[#111518] tracking-light text-2xl font-bold leading-tight">7</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap justify-between gap-3 p-4"><p class="text-[#111518] tracking-light text-[32px] font-bold leading-tight min-w-72">Perfil</p></div>
+      <div class="p-4 grid grid-cols-[20%_1fr] gap-x-6">
+        <div class="col-span-2 grid grid-cols-subgrid border-t border-t-[#dbe1e6] py-5">
+          <p class="text-[#60768a] text-sm font-normal leading-normal">Último Login</p>
+          <p class="text-[#111518] text-sm font-normal leading-normal">{{user.last_login}}</p>
+        </div>
+        <div class="col-span-2 grid grid-cols-subgrid border-t border-t-[#dbe1e6] py-5">
+          <p class="text-[#60768a] text-sm font-normal leading-normal">Gênero</p>
+          <p class="text-[#111518] text-sm font-normal leading-normal">{{user.get_sexo_display}}</p>
+        </div>
+        <div class="col-span-2 grid grid-cols-subgrid border-t border-t-[#dbe1e6] py-5">
+          <p class="text-[#60768a] text-sm font-normal leading-normal">Email</p>
+          <p class="text-[#111518] text-sm font-normal leading-normal">{{user.email}}</p>
+        </div>
+        <div class="col-span-2 grid grid-cols-subgrid border-t border-t-[#dbe1e6] py-5">
+          <p class="text-[#60768a] text-sm font-normal leading-normal">Full Name</p>
+          <p class="text-[#111518] text-sm font-normal leading-normal">{{user.get_full_name}}</p>
+        </div>
+        <div class="col-span-2 grid grid-cols-subgrid border-t border-t-[#dbe1e6] py-5">
+          <p class="text-[#60768a] text-sm font-normal leading-normal">Usuário desde</p>
+          <p class="text-[#111518] text-sm font-normal leading-normal">{{user.date_joined}}</p>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+{%endblock%}

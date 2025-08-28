@@ -22,7 +22,6 @@ media/
 
 # Local env
 .env
-.env.*
 *.env
 
 # Secret settings (optional)
