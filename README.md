@@ -58,18 +58,54 @@ Uma aplicação web para gerenciar tarefas domésticas, permitindo o cadastro de
 
 4. **Configure as variáveis de ambiente:**
 
-    Crie um arquivo `.env` na raiz do projeto com as seguintes variáveis:
+    Crie um arquivo `.env` na raiz do projeto com as variáveis presentes no `.env.example`:
 
     ```bash
     # Exemplo de variáveis de ambiente
-    NOME_DA_VARIAVEL=valor
-    OUTRA_VARIAVEL=outro_valor
+    SECRET_KEY=valor
+    DEBUG=TRUE
 
 5. **Execute as migrações:**
     ```bash
     python manage.py migrate
 
-6. **Inicie o servidor de desenvolvimento:**
+6. **Crie um usuário para acessar o sistema:**
+
+    > Pode ser feito de duas formas:
+    ##### Criando um superusuário
+
+    ```bash
+    python manage.py createsuperuser 
+    ```
+    Será solicitado as informações:
+    - Usuário:
+    - Endereço de email:
+    - Password:
+    
+    > ou
+    ##### Criando usuários via shell
+    ```bash
+    python manage.py shell
+    ```
+    ```python
+    from django.contrib.auth.models import User
+
+    # Criar usuário comum
+    user = User.objects.create_user(
+        username="usuario_teste",
+        email="teste@example.com",
+        password="senha123"
+    )
+
+    # Criar superusuário via código
+    admin = User.objects.create_superuser(
+        username="admin_teste",
+        email="admin@example.com",
+        password="senha123"
+    )
+    ```
+
+8. **Inicie o servidor de desenvolvimento:**
     ```bash
     python manage.py runserver
 
