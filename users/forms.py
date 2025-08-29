@@ -6,7 +6,7 @@ class UserForm(UserCreationForm):
     
     class Meta:
         model = CustomUser
-        fields = 'username', 'password1', 'password2', 'email', 'first_name', 'last_name'
+        fields = 'username', 'password1', 'password2', 'email', 'first_name', 'last_name', 'sexo'
         labels = {
             'username': "Nome de Usuário",
             'password1': "Senha",
@@ -32,6 +32,9 @@ class UserForm(UserCreationForm):
             'last_name': forms.TextInput(attrs={
                 'placeholder': "Sobrenome",
                 'class': "form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-[#121416] focus:outline-0 focus:ring-0 border-none focus:border-none h-14 placeholder:text-[#6a7681] p-4 text-base font-normal leading-normal",
+            }),
+            'sexo': forms.Select(attrs={
+                'class':"form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-[#121416] focus:outline-0 focus:ring-0 border-none focus:border-none h-14 placeholder:text-[#6a7681] p-4 text-base font-normal leading-normal",
             })
         }
 
@@ -64,7 +67,7 @@ class UserEditForm(UserChangeForm):
 
     class Meta:
         model = CustomUser
-        fields = ['username', 'email', 'first_name', 'last_name']
+        fields = ['username', 'email', 'first_name', 'last_name', 'sexo']
 
         labels = {
             'username': "Nome de Usuário",
@@ -91,6 +94,9 @@ class UserEditForm(UserChangeForm):
             'last_name': forms.TextInput(attrs={
                 'placeholder': "Sobrenome",
                 'class': "form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-[#121416] focus:outline-0 focus:ring-0 border-none focus:border-none h-14 placeholder:text-[#6a7681] p-4 text-base font-normal leading-normal",
+            }),
+            'sexo': forms.Select(attrs={
+                'class':"form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-[#121416] focus:outline-0 focus:ring-0 border-none focus:border-none h-14 placeholder:text-[#6a7681] p-4 text-base font-normal leading-normal",
             })
         }
 
