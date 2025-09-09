@@ -123,5 +123,22 @@ Acesse a aplicação no seu navegador em  http://localhost:8000.
 
 ```bash
 python manage.py test
+```
 
+## 🧹 Linting com Ruff
 
+Este projeto utiliza [Ruff](https://docs.astral.sh/ruff/) para garantir a qualidade e a consistência do código, identificando problemas de estilo, más práticas ou trechos que podem gerar erros.
+Isso ajuda a manter o código mais limpo, padronizado e fácil de dar manutenção.
+
+### Verificar código
+```bash
+ruff check .
+```
+### Corrigir automaticamente
+```bash
+ruff check . --fix
+```
+### Formatar código
+```bash
+ruff format .
+```
