@@ -25,23 +25,23 @@
       <div class="p-4 grid grid-cols-[20%_1fr] gap-x-6">
         <div class="col-span-2 grid grid-cols-subgrid border-t border-t-[#dbe1e6] py-5">
           <p class="text-[#60768a] text-sm font-normal leading-normal">Último Login</p>
-          <p class="text-[#111518] text-sm font-normal leading-normal">{{user.last_login}}</p>
+          <p class="text-[#111518] text-sm font-normal leading-normal">{{object.last_login}}</p>
         </div>
         <div class="col-span-2 grid grid-cols-subgrid border-t border-t-[#dbe1e6] py-5">
           <p class="text-[#60768a] text-sm font-normal leading-normal">Gênero</p>
-          <p class="text-[#111518] text-sm font-normal leading-normal">{{user.get_sexo_display}}</p>
+          <p class="text-[#111518] text-sm font-normal leading-normal">{{object.get_sexo_display}}</p>
         </div>
         <div class="col-span-2 grid grid-cols-subgrid border-t border-t-[#dbe1e6] py-5">
           <p class="text-[#60768a] text-sm font-normal leading-normal">Email</p>
-          <p class="text-[#111518] text-sm font-normal leading-normal">{{user.email}}</p>
+          <p class="text-[#111518] text-sm font-normal leading-normal">{{object.email}}</p>
         </div>
         <div class="col-span-2 grid grid-cols-subgrid border-t border-t-[#dbe1e6] py-5">
           <p class="text-[#60768a] text-sm font-normal leading-normal">Full Name</p>
-          <p class="text-[#111518] text-sm font-normal leading-normal">{{user.get_full_name}}</p>
+          <p class="text-[#111518] text-sm font-normal leading-normal">{{object.get_full_name}}</p>
         </div>
         <div class="col-span-2 grid grid-cols-subgrid border-t border-t-[#dbe1e6] py-5">
           <p class="text-[#60768a] text-sm font-normal leading-normal">Usuário desde</p>
-          <p class="text-[#111518] text-sm font-normal leading-normal">{{user.date_joined}}</p>
+          <p class="text-[#111518] text-sm font-normal leading-normal">{{object.date_joined}}</p>
         </div>
       </div>
       
