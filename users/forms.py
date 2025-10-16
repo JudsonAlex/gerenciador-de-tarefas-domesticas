@@ -1,6 +1,12 @@
-from django.contrib.auth.forms import UserCreationForm, AuthenticationForm, UserChangeForm
-from .models import CustomUser
 from django import forms
+from django.contrib.auth.forms import (
+    AuthenticationForm,
+    UserChangeForm,
+    UserCreationForm,
+)
+
+from .models import CustomUser
+
 
 class UserForm(UserCreationForm):
     
