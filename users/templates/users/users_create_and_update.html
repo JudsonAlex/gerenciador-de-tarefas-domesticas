@@ -98,6 +98,15 @@
         {% endif %}
       </label>
     </div>
+    <div class="flex max-w-[480px] flex-wrap items-end gap-4 px-4 py-3">
+      <label class="flex flex-col min-w-40 flex-1">
+        <p class="text-[#121416] text-base font-medium leading-normal pb-2">{{form.sexo.label}}</p>
+        {{form.sexo}}
+        {% if form.sexo.errors %}
+        <span class="text-red-500 text-sm">{{ form.last_name.errors }}</span>
+        {% endif %}
+      </label>
+    </div>
     <div class="flex px-4 py-3 justify-between">
       <a
         href="{% url 'user-list' %}"
