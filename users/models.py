@@ -11,6 +11,10 @@ class CustomUser(AbstractUser):
         (OUTRO, 'Outro'),
         (NENHUM,'Prefiro não informar')
     )
-    sexo = models.PositiveSmallIntegerField(choices=SEX_CHOICES, default=NENHUM, verbose_name='Sexo' )
+    sexo = models.PositiveSmallIntegerField(
+        choices=SEX_CHOICES,
+        default=NENHUM, 
+        verbose_name='Sexo' 
+    )
     
 
