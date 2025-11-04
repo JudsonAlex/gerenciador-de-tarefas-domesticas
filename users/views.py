@@ -1,4 +1,3 @@
-from django.shortcuts import render
 from django.views.generic import ListView, CreateView, UpdateView, DeleteView, DetailView
 from django.contrib import messages
 from django.contrib.auth.views import LoginView, LogoutView
@@ -62,4 +61,5 @@ class UserDeleteView(DeleteView):
 class UserDetailView(DetailView):
     model = CustomUser
     template_name = 'users/user_details.html'
+    context_object_name = 'user'
 
