@@ -1,14 +1,21 @@
+import secrets
+
 from django.test import TestCase
+
 from users.models import CustomUser
+
 
 # Create your tests here.
 class UserModelTest(TestCase):
     
     @classmethod
     def setUpTestData(cls):
-        cls.joao = CustomUser.objects.create(username='joao', first_name='Joao', last_name='Silva', password='123', sexo=CustomUser.MASCULINO)
-        cls.maria = CustomUser.objects.create(username='maria', first_name="Maria", last_name="Silva", password='123', sexo=CustomUser.FEMININO)
-        cls.xpto = CustomUser.objects.create(username='xpto', first_name="XPTO", last_name="Silva", password='123', sexo=CustomUser.OUTRO)
+        password_joao = secrets.token_hex(8)
+        password_maria = secrets.token_hex(8)
+        password_xpto = secrets.token_hex(8)
+        cls.joao = CustomUser.objects.create(username='joao', first_name='Joao', last_name='Silva', password=password_joao , sexo=CustomUser.MASCULINO)
+        cls.maria = CustomUser.objects.create(username='maria', first_name="Maria", last_name="Silva", password=password_maria, sexo=CustomUser.FEMININO)
+        cls.xpto = CustomUser.objects.create(username='xpto', first_name="XPTO", last_name="Silva", password=password_xpto, sexo=CustomUser.OUTRO)
 
     def test_user_sex_choices(self):
         print(self.joao.sexo)
@@ -27,7 +34,8 @@ class UserModelTest(TestCase):
     def test_invalid_sexo(self):
         """Tenta criar um usuário com valor de sexo inválido e espera erro"""
         from django.core.exceptions import ValidationError
-        user = CustomUser(first_name='Teste', last_name='Erro',password='159', username="fail", sexo='oxe')
+        password_wrong = secrets.token_hex(8)
+        user = CustomUser(first_name='Teste', last_name='Erro',password=password_wrong, username="fail", sexo='oxe')
         with self.assertRaises(ValidationError):
             user.full_clean()  # full_clean valida o model contra os choices
 

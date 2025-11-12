@@ -1,5 +1,7 @@
 from django.test import TestCase
+
 from users.forms import UserForm
+
 
 class UserFormTest(TestCase):
 
