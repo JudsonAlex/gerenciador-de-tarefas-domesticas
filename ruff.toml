@@ -2,3 +2,6 @@
 select = ["E", "F", "I", "B", "UP", "S", "N"]
 ignore = ["E501"]
 unfixable = ["F401"]  
+
+[format]
+quote-style = "single"
