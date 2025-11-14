@@ -3,8 +3,9 @@ from django.views.generic import TemplateView
 
 # Create your views here.
 
-class TaskListView(LoginRequiredMixin,TemplateView):
-    model = None
+
+class TaskListView(LoginRequiredMixin, ListView):
+    model = Task
     template_name = 'tasks/task_list.html'
     queryset= None
 
